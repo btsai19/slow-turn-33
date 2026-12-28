@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慢轉 33｜黑膠聆聽空間</title>
+<meta name="description" content="慢轉 33 是一間虛構的黑膠聆聽空間。挑一張唱片，坐下來，把一面好好聽完。">
+<meta name="theme-color" content="#0a0908">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/serif.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+/* 先決定語言，避免畫面閃一下 */
+(function(){var l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('st33.lang')}catch(e){}
+if(l!=='zh'&&l!=='en')l=/^zh/i.test(navigator.language||'zh')?'zh':'en';
+var h=document.documentElement;h.dataset.lang=l;h.lang=l==='zh'?'zh-Hant':'en'})();
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#records"><span lang="zh-Hant">跳到唱片</span><span lang="en">Skip to records</span></a>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="logo" href="#home" data-aria-zh="慢轉 33，回到最上面" data-aria-en="Slow Turn 33, back to top">
+    <span lang="zh-Hant">慢轉 33</span><span lang="en">Slow Turn 33</span>
+  </a>
+  <nav data-aria-zh="主選單" data-aria-en="Main">
+    <a href="#groove"><span lang="zh-Hant">一條溝</span><span lang="en">The groove</span></a>
+    <a href="#records"><span lang="zh-Hant">唱片</span><span lang="en">Records</span></a>
+    <a href="#booking"><span lang="zh-Hant">預約</span><span lang="en">Book</span></a>
+    <a href="#faq"><span lang="zh-Hant">問答</span><span lang="en">Questions</span></a>
+  </nav>
+  <div class="tools">
+    <button id="sound" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg>
+      <span lang="zh-Hant">聲音</span><span lang="en">Sound</span>
+    </button>
+    <button id="flip" type="button" data-aria-zh="翻到 B 面，Switch to English" data-aria-en="Flip to side A，切換成中文">
+      <i aria-hidden="true"><b>A</b><b>B</b></i>
+      <span lang="zh-Hant">English</span><span lang="en">中文</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="anchor" id="a-hero"></div>
+    <div class="hero-text">
+      <h1><span lang="zh-Hant">把一面，<br>好好聽完。</span><span lang="en">Hear one side, all the way through.</span></h1>
+      <p><span lang="zh-Hant">慢轉 33 是一間黑膠聆聽空間。挑一張唱片，坐下來，二十分鐘不跳歌。</span><span lang="en">Slow Turn 33 is a listening room for vinyl. Pick a record, take a seat, and skip nothing for twenty minutes.</span></p>
+      <div class="acts">
+        <a class="btn red" href="#booking"><span lang="zh-Hant">預約座位</span><span lang="en">Book a seat</span></a>
+        <a class="btn line" href="#records"><span lang="zh-Hant">挑一張唱片</span><span lang="en">Pick a record</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="groove" id="groove">
+    <div class="pin">
+      <div class="step">
+        <h2><span lang="zh-Hant">一面唱片，<br>只有一條溝。</span><span lang="en">One side holds a&nbsp;single groove.</span></h2>
+        <p><span lang="zh-Hant">看起來是好幾百圈，其實是同一條線，從最外圈一路繞到中間。</span><span lang="en">It looks like hundreds of rings. It is one line, winding from the rim to the middle.</span></p>
+      </div>
+      <div class="step">
+        <h2><span lang="zh-Hant">拉直了，<br>大約 460 公尺。</span><span lang="en">Pull it straight and it runs about 460&nbsp;metres.</span></h2>
+        <p><span lang="zh-Hant">以每分鐘 33⅓ 轉、一面 22 分鐘估算。唱針替你走完這段路。</span><span lang="en">That is an estimate for 22 minutes at 33⅓ turns a minute. The needle walks it for you.</span></p>
+      </div>
+      <div class="step">
+        <h2><span lang="zh-Hant">溝壁的起伏，<br>就是聲音。</span><span lang="en">The shape of its walls is the sound.</span></h2>
+        <p><span lang="zh-Hant">把聲音打開，再去下面挑一張試聽，這片波形會跟著音樂動。</span><span lang="en">Play a record from the shelf below, then come back. These waves will follow the music.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="records" id="records">
+    <div class="rec-stage"><div class="anchor" id="a-rec"></div></div>
+    <div class="rec-body">
+      <h2><span lang="zh-Hant">這週架上的六張</span><span lang="en">Six on the shelf this week</span></h2>
+      <div class="shelf" id="shelf" role="radiogroup" data-aria-zh="選一張唱片" data-aria-en="Choose a record"></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="book-body">
+      <h2><span lang="zh-Hant">留一個位子</span><span lang="en">Save a seat</span></h2>
+      <p class="note"><span lang="zh-Hant">慢轉 33 是虛構的店。預約只會存在你的瀏覽器，不會送出，也不會收費。</span><span lang="en">Slow Turn 33 is a made-up place. Your booking stays in this browser. Nothing is sent or charged.</span></p>
+      <form id="form">
+        <fieldset class="seats">
+          <legend><span lang="zh-Hant">座位</span><span lang="en">Seat</span></legend>
+          <label><input type="radio" name="seat" value="side" checked><span class="opt">
+            <b><span lang="zh-Hant">聽一面</span><span lang="en">One side</span></b><em>NT$180</em>
+            <small><span lang="zh-Hant">約 25 分鐘，附一杯熱茶</span><span lang="en">About 25 minutes, with a cup of tea</span></small></span></label>
+          <label><input type="radio" name="seat" value="full"><span class="opt">
+            <b><span lang="zh-Hant">聽一整張</span><span lang="en">Whole record</span></b><em>NT$320</em>
+            <small><span lang="zh-Hant">約 50 分鐘，中間由你翻面</span><span lang="en">About 50 minutes, and you flip it</span></small></span></label>
+        </fieldset>
+        <label class="f wide"><span lang="zh-Hant">唱片</span><span lang="en">Record</span><select name="record" id="f-rec"></select></label>
+        <label class="f"><span lang="zh-Hant">日期</span><span lang="en">Date</span><input type="date" name="date" required></label>
+        <label class="f"><span lang="zh-Hant">時間</span><span lang="en">Time</span><select name="time"><option>14:00</option><option>15:30</option><option>17:00</option><option>19:30</option><option selected>21:00</option></select></label>
+        <label class="f wide"><span lang="zh-Hant">怎麼稱呼你</span><span lang="en">Your name</span><input name="name" required maxlength="30" autocomplete="off"></label>
+        <button class="btn ink" type="submit"><span lang="zh-Hant">預約座位</span><span lang="en">Book a seat</span></button>
+      </form>
+      <div id="ticket" tabindex="-1" hidden></div>
+    </div>
+    <div class="book-stage"><div class="anchor" id="a-table"></div></div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div>
+      <h2><span lang="zh-Hant">來之前</span><span lang="en">Before you come</span></h2>
+      <div class="qs">
+        <details><summary><span lang="zh-Hant">可以聊天嗎？</span><span lang="en">Can we talk?</span></summary><p><span lang="zh-Hant">唱針放下以後先不聊。翻面的那幾分鐘，想聊多少都可以。</span><span lang="en">Not while the needle is down. Talk as much as you like when the record is being flipped.</span></p></details>
+        <details><summary><span lang="zh-Hant">不懂黑膠也能來嗎？</span><span lang="en">What if I know nothing about vinyl?</span></summary><p><span lang="zh-Hant">可以。你只要挑封面，放片和下針由店裡處理。</span><span lang="en">Come anyway. Pick a cover you like and we will handle the record and the needle.</span></p></details>
+        <details><summary><span lang="zh-Hant">可以帶自己的唱片嗎？</span><span lang="en">Can I bring my own record?</span></summary><p><span lang="zh-Hant">可以帶 12 吋、33 轉的唱片。播放前會先清潔，刮傷太深的就不放。</span><span lang="en">Yes, if it is a 12-inch at 33 rpm. We clean it first, and we do not play deeply scratched ones.</span></p></details>
+        <details><summary><span lang="zh-Hant">遲到了怎麼辦？</span><span lang="en">What if I am late?</span></summary><p><span lang="zh-Hant">等這一面放完再進場，才不會打斷別人。</span><span lang="en">You can come in when the side ends, so nobody else is interrupted.</span></p></details>
+      </div>
+    </div>
+    <div class="contact" id="contact">
+      <h2><span lang="zh-Hant">找到我們</span><span lang="en">Find us</span></h2>
+      <p class="demo"><span lang="zh-Hant">以下是示範資料，不是真的店。</span><span lang="en">Sample details. This is not a real shop.</span></p>
+      <dl>
+        <dt><span lang="zh-Hant">地址</span><span lang="en">Address</span></dt><dd><span lang="zh-Hant">慢轉路 33 號地下室</span><span lang="en">Basement, 33 Slow Turn Road</span></dd>
+        <dt><span lang="zh-Hant">時間</span><span lang="en">Hours</span></dt><dd><span lang="zh-Hant">每天 14:00 到 22:30</span><span lang="en">Daily, 14:00 to 22:30</span></dd>
+        <dt><span lang="zh-Hant">信箱</span><span lang="en">Email</span></dt><dd>hello@slowturn33.example</dd>
+      </dl>
+      <button class="btn line" id="copy" type="button"><span lang="zh-Hant">複製信箱</span><span lang="en">Copy email</span></button>
+    </div>
+    <footer><p><span lang="zh-Hant">慢轉 33 和架上的樂團、唱片都是虛構的。封面、音樂和 3D 都用程式產生。</span><span lang="en">Slow Turn 33, its bands and its records are fictional. Covers, music and 3D are all made with code.</span></p><a href="#home"><span lang="zh-Hant">回到最上面</span><span lang="en">Back to top</span></a></footer>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
